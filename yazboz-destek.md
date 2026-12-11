@@ -1,15 +1,13 @@
 # Destek — 101 Defteri
 
-101 Defteri ile ilgili soru, öneri veya hata bildirimi için bize yazın:
-
-**[e-posta adresin]**
+101 Defteri ile ilgili soru, öneri veya hata bildirimi için bize yazın: hegekara48@gmail.com
 
 Mümkün olan en kısa sürede dönüş yapıyoruz. Hata bildirirken cihaz modelinizi, iOS sürümünüzü ve sorunun nasıl oluştuğunu yazarsanız çok yardımcı olur.
 
 ## Sık sorulan sorular
 
 **Verilerim nerede saklanıyor?**
-Tüm oyunlarınız ve ayarlarınız yalnızca cihazınızda saklanır. Uygulama internet kullanmaz. Ayrıntılar için [Gizlilik Politikası](gizlilik.md) sayfasına bakın.
+Tüm oyunlarınız ve ayarlarınız yalnızca cihazınızda saklanır. Uygulama internet kullanmaz. Ayrıntılar için [Gizlilik Politikası](yazboz-gizlilik.md) sayfasına bakın.
 
 **Telefonumu değiştirirsem oyunlarım kaybolur mu?**
 Ayarlar'daki "Yedekle" ile oyunlarınızı bir dosyaya aktarıp yeni cihazda "Geri Yükle" ile içe alabilirsiniz. iCloud cihaz yedeklemesi açıksa veriler cihaz yedeğiyle de taşınabilir.
