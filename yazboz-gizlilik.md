@@ -2,7 +2,7 @@
 
 *Son güncelleme: 11 Aralık 2026*
 
-101 Defteri ("Uygulama"), [Adın Soyadın] tarafından geliştirilen, Okey 101 oyunları için çevrimdışı çalışan bir puan tutma uygulamasıdır.
+101 Defteri ("Uygulama"), Hilmi Ege Kara tarafından geliştirilen, Okey 101 oyunları için çevrimdışı çalışan bir puan tutma uygulamasıdır.
 
 ## Kısaca
 
@@ -43,7 +43,7 @@ Bu politika değişirse, güncel hâli bu sayfada yayımlanır ve yukarıdaki ta
 
 ## İletişim
 
-Sorularınız için: [e-posta adresin]
+Sorularınız için: hegekara48@gmail.com
 
 ---
 
@@ -51,7 +51,7 @@ Sorularınız için: [e-posta adresin]
 
 *Last updated: December 11, 2026*
 
-101 Defteri ("the App") is an offline score keeper for Okey 101, developed by [Your Name].
+101 Defteri ("the App") is an offline score keeper for Okey 101, developed by Hilmi Ege Kara.
 
 **The App does not collect, store or share any personal data.**
 
@@ -64,4 +64,4 @@ Sorularınız için: [e-posta adresin]
 - The App collects no personal data from anyone, including children.
 - If this policy changes, the updated version will be posted on this page with a new date.
 
-Contact: [your email address]
+Contact: hegekara48@gmail.com
