@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lilyum Buketi</title>
+<title>Hilal'e</title>
 <style>
   html, body { margin: 0; height: 100%; background: #050505; overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; }
@@ -35,10 +35,10 @@ const INTRO_GLOW = 0.14;
 const BLOOM_START = 0.52, BLOOM_END = 1.0;
 
 const LILY_RINGS = [[3, 27.0, 30.0], [6, 70.0, 0.0]];
-const LILY_LENGTH = 1.22;
-const PETAL_WIDTH = 0.33;
-const SEPAL_WIDTH = 0.22;
-const DEW_PER_PETAL = 4;
+const LILY_LENGTH = 0.86;
+const PETAL_WIDTH = 0.40;
+const SEPAL_WIDTH = 0.42;
+const DEW_PER_PETAL = 3;
 const ROSE_SIZE = 0.43;
 const ROSE_CREAM_RATIO = 0.40;
 const LEAF_COUNT = 26;
@@ -68,8 +68,9 @@ const PREVIEW_DETAIL = 0.45;
 
 const LILY_WHITE = [255, 242, 248], LILY_PINK = [250, 98, 168], LILY_DEEP = [214, 14, 100];
 const LILY_SPOT = [122, 0, 44], LILY_THROAT = [190, 216, 84];
-const PETAL_SHADOW = [236, 128, 184];
-const FILAMENT_COLOR = [224, 226, 172], ANTHER_COLOR = [164, 60, 16], STIGMA_COLOR = [150, 70, 110];
+const PETAL_SHADOW = [198, 206, 218];
+const FILAMENT_COLOR = [232, 232, 206], ANTHER_COLOR = [214, 178, 52], STIGMA_COLOR = [206, 214, 150];
+const TULIP_WHITE = [252, 252, 246], TULIP_CREAM = [244, 238, 210], TULIP_BASE = [176, 198, 112], TULIP_VEIN = [222, 228, 214];
 const ROSE_PINK = [244, 150, 150], ROSE_PINK_DARK = [128, 34, 52];
 const ROSE_CREAM = [250, 230, 188], ROSE_CREAM_DARK = [146, 98, 56];
 const LEAF_LIGHT = [104, 158, 74], LEAF_DARK = [16, 46, 26];
@@ -88,7 +89,7 @@ const FONT_STACK = "Consolas, 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, 'Cour
 const EMPTY_M = 0, LILY_M = 1, STAMEN_M = 2, ROSE_M = 3, LEAF_M = 4, PAPER_M = 5, RIBBON_M = 6, WING_M = 7, DEW_M = 8;
 const TOKENS = [
   [' ', ' ', ' '],
-  ['~;', 'lily()', 'bloom{}lily()'],
+  ['~;', 'lale()', 'tulip{}lale()'],
   ['i;', 'ij', '01'],
   ['(;)', 'rose()', 'rose(){}'],
   [';,', 'leaf;', 'leaf()'],
@@ -98,7 +99,7 @@ const TOKENS = [
   ['o', 'o', '@'],
 ];
 const SHINE = [0, 0.13, 0.25, 0.04, 0.12, 0.10, 0.38, 0.30, 0.20];
-const AMBIENT = [0, 0.50, 0.54, 0.46, 0.38, 0.60, 0.58, 0.66, 0.62];
+const AMBIENT = [0, 0.64, 0.54, 0.46, 0.38, 0.60, 0.58, 0.66, 0.62];
 
 const TAU = Math.PI * 2;
 const PAPER_GRAIN = 1.5;
@@ -343,7 +344,7 @@ function arrange() {
       lilies.push(direction(p, az));
     }
   }
-  const low = Math.cos(rad(93)), clear = Math.cos(0.30), apart = Math.cos(0.42);
+  const low = Math.cos(rad(93)), clear = Math.cos(0.33), apart = Math.cos(0.35);
   const spots = [];
   for (let i = 0; i < 9000; i++) spots.push(norm([rng.normal(), rng.normal(), rng.normal()]));
   const roses = [];
@@ -458,7 +459,7 @@ function buildLeaves(points, rng, spacing, roseDirs, lilyDirs) {
     roseDirs.forEach((r, i) => { const v = dot(d, r); if (v > best) { best = v; bi = i; } });
     return bi;
   });
-  const inner = Math.cos(0.20);
+  const inner = 2; // laleler kubbenin üstünde durur, altlarında delik açma
   roseDirs.forEach((axis, k) => {
     const P = [], N = [], C = [];
     ds.forEach((d, i) => {
@@ -601,31 +602,25 @@ function buildRibbon(points, spacing) {
 
 // ---------------------------------------------------------------- lilyumlar
 function lilySurface(s, v, width, wp) {
-  const shape = Math.max(Math.sin(Math.PI * (0.07 + 0.93 * s) ** 0.95), 0.0) ** 0.80;
-  const sg = Math.sign(v), av = Math.abs(v), av25 = av ** 2.5;
-  const wave = 17 * s + wp + 1.2 * sg;
-  let lift = (0.17 * v * v - 0.055 * Math.exp(-((v / 0.16) ** 2))) * shape * width / 0.29;
-  lift += 0.050 * Math.sin(wave) * av25 * shape;
-  const tv = -(0.80 * v + 0.55 * sg * Math.exp(-(((av - 0.12) / 0.14) ** 2)) + 0.10 * Math.sin(v * 30.0) * (1 - v * v));
-  const ts = -0.48 * Math.cos(wave) * av25;
+  // lale yaprağı: tabanda dar, uçta yuvarlak, kenarları içe kıvrık bir kâse
+  const shape = Math.max(Math.sin(Math.PI * Math.min(1, (0.04 + 0.96 * s) ** 0.72)), 0.0) ** 0.42;
+  const av = Math.abs(v);
+  let lift = 0.24 * v * v * shape * width / 0.40;
+  lift += 0.010 * Math.sin(9 * s + wp) * av ** 2 * shape;
+  const tv = -(0.95 * v + 0.05 * Math.sin(v * 14.0 + wp));
+  const ts = -0.10 * Math.cos(9 * s + wp) * av ** 2;
   return [shape, lift, tv, ts];
 }
 
 function petalColor(s, v) {
-  const sg = Math.sign(v), av = Math.abs(v);
-  const edge = 0.80 + 0.06 * Math.sin(23 * s + 2.0 * sg) - 0.22 * smoothstep(0.55, 1.0, s);
-  const blush = smoothstep(edge + 0.14, edge - 0.40, av) * (0.25 + 0.75 * smoothstep(1.04, 0.62, s));
-  let c = mix3(LILY_WHITE, LILY_PINK, blush);
-  const heart = Math.exp(-((v / (0.46 - 0.22 * s)) ** 2)) * smoothstep(1.02, 0.50, s);
-  c = mix3(c, LILY_DEEP, 0.80 * heart);
-  const vein = 0.5 + 0.5 * Math.cos(v * 30.0 * (1.0 - 0.15 * s));
-  c = mix3(c, LILY_DEEP, 0.20 * vein ** 3 * blush);
-  const rib = Math.exp(-((v / 0.055) ** 2)) * smoothstep(0.95, 0.60, s);
-  c = mix3(c, LILY_WHITE, 0.28 * rib);
-  const nectar = smoothstep(0.30, 0.12, s) * Math.exp(-((v / 0.30) ** 2));
-  c = mix3(c, LILY_WHITE, 0.55 * smoothstep(0.26, 0.10, s));
-  c = mix3(c, LILY_THROAT, nectar);
-  return mul(c, 0.60 + 0.40 * smoothstep(0.0, 0.20, s));
+  const av = Math.abs(v);
+  let c = mix3(TULIP_CREAM, TULIP_WHITE, smoothstep(0.10, 0.55, s));
+  const vein = 0.5 + 0.5 * Math.cos(v * 26.0 * (1.0 - 0.2 * s));
+  c = mix3(c, TULIP_VEIN, 0.30 * vein ** 4 * smoothstep(0.15, 0.6, s) * (1 - smoothstep(0.85, 1.0, s)));
+  const base = smoothstep(0.30, 0.05, s) * Math.exp(-((v / 0.55) ** 2));
+  c = mix3(c, TULIP_BASE, 0.85 * base);
+  c = mix3(c, TULIP_WHITE, 0.25 * smoothstep(0.6, 1.0, av) * smoothstep(0.3, 0.8, s));
+  return mul(c, 0.66 + 0.34 * smoothstep(0.0, 0.25, s));
 }
 
 class Lilies {
@@ -636,7 +631,7 @@ class Lilies {
     const rng = makeRng(SEED + 2);
     this.count = axes.length;
     this.frames = axes.map(a => flowerFrame(a, rng.uniform(0, TAU)));
-    this.origins = axes.map(a => add(DOME_CENTER, mul(a, 1.80)));
+    this.origins = axes.map(a => add(DOME_CENTER, mul(a, 1.88)));
     this.size = axes.map(() => rng.uniform(0.95, 1.06));
     this.offset = axes.map(() => rng.uniform(0, TAU));
     this.chunks = [];
@@ -652,7 +647,7 @@ class Lilies {
         for (const key of ['lily', 'row', 'step', 'phi', 'across', 'lift', 'tv', 'ts', 'mat']) F[key].push(L[key][i]);
         F.col.push(L.col[i * 3], L.col[i * 3 + 1], L.col[i * 3 + 2]);
       }
-      this.chunks.push({ start, count: n, center: add(this.origins[l], mul(axis, 0.45)), radius: 1.30, axis, hidden: -0.75 });
+      this.chunks.push({ start, count: n, center: add(this.origins[l], mul(axis, 0.40)), radius: 0.95, axis, hidden: -0.75 });
       start += n;
     });
     this.petals = start;
@@ -691,9 +686,9 @@ class Lilies {
     this.closed = new Float64Array(S); this.opened = [new Float64Array(S), new Float64Array(S)];
     for (let i = 0; i < S; i++) {
       const s = i / (S - 1);
-      this.closed[i] = interp(s, knots, [24, 14, 4, -4, -10, -15]);
-      this.opened[0][i] = interp(s, knots, [22, 38, 56, 76, 108, 158]);
-      this.opened[1][i] = interp(s, knots, [26, 43, 64, 88, 124, 176]);
+      this.closed[i] = interp(s, knots, [32, 24, 12, 0, -10, -18]);
+      this.opened[0][i] = interp(s, knots, [30, 28, 24, 18, 11, 4]);
+      this.opened[1][i] = interp(s, knots, [35, 34, 30, 24, 17, 10]);
     }
     const n2 = this.count * 2 * S;
     this.cSin = new Float32Array(n2); this.cCos = new Float32Array(n2);
@@ -708,30 +703,13 @@ class Lilies {
     const kind = k % 2, width = kind ? SEPAL_WIDTH : PETAL_WIDTH;
     this.wavePhase = rng.uniform(0, TAU);
     const ns = Math.floor(LILY_LENGTH / spacing), nv = Math.max(7, Math.floor(2 * width / spacing));
-    const fr = kind ? 30 : 46;
-    const fs = [], fv = [], fz = [];
-    for (let i = 0; i < fr; i++) fs.push(0.16 + 0.48 * rng.random() ** 0.9);
-    for (let i = 0; i < fr; i++) fv.push(rng.uniform(-0.70, 0.70));
-    for (let i = 0; i < fr; i++) fz.push(rng.uniform(0.010, 0.018));
     for (let i = 0; i < ns; i++) {
       const s = lin(i, ns);
       for (let j = 0; j < nv; j++) {
         const v = lin(j, nv, -1, 1);
-        let [shape, lift, tv, ts] = lilySurface(s, v, width, this.wavePhase);
-        let c = petalColor(s, v);
-        let best = Infinity, bi = 0;
-        for (let f = 0; f < fr; f++) {
-          const ds = (s - fs[f]) * LILY_LENGTH / 1.5, dv = (v - fv[f]) * width;
-          const e = (ds * ds + dv * dv) / (fz[f] * fz[f]);
-          if (e < best) { best = e; bi = f; }
-        }
-        const peak = Math.exp(-best);
-        const ds = (s - fs[bi]) * LILY_LENGTH / 1.5, dv = (v - fv[bi]) * width;
-        lift += 0.014 * peak;
-        tv += 0.9 * peak * dv / fz[bi];
-        ts += 0.9 * peak * ds / fz[bi];
-        c = mix3(c, LILY_SPOT, 0.92 * Math.min(1.25 * peak, 1.0));
-        this._push(L, l, k, s, v * shape * width, lift, tv, ts, c, LILY_M, (i * 0.7548776662 + j * 0.5698402910) % 1);
+        const [shape, lift, tv, ts] = lilySurface(s, v, width, this.wavePhase);
+        const c = petalColor(s, v);
+        this._push(L, l, k, s, v * shape * width, lift + (k % 2 ? 0.018 : 0) , tv, ts, c, LILY_M, (i * 0.7548776662 + j * 0.5698402910) % 1);
       }
     }
   }
@@ -778,10 +756,10 @@ class Lilies {
       const angle = TAU * (k + 0.5) / 6;
       const pistil = k === 6;
       const out = [Math.cos(angle), 0, Math.sin(angle)];
-      const reach = pistil ? 0.90 : 0.72, spread = pistil ? 0.14 : 0.46;
+      const reach = pistil ? 0.34 : 0.30, spread = pistil ? 0.04 : 0.13;
       const path = bezier([mul(up, 0.05), add(mul(up, reach * 0.4), mul(out, 0.17 * spread)),
         add(mul(up, reach * 0.8), mul(out, 0.38 * spread)), add(mul(up, reach), mul(out, spread))], 24);
-      const radius = pistil ? [0.022, 0.018, 0.020] : [0.018, 0.013, 0.009];
+      const radius = pistil ? [0.030, 0.026, 0.024] : [0.012, 0.010, 0.008];
       const t = tube(path, radius, spacing * 0.8);
       pts.add(t.pos, t.nrm, FILAMENT_COLOR, STAMEN_M, spreadOrder(t.R, t.C));
       const tip = path[path.length - 1];
@@ -792,7 +770,7 @@ class Lilies {
           const b = norm([rng.normal(), rng.normal(), rng.normal()]);
           const lobes = 1.0 + 0.22 * Math.cos(3 * Math.atan2(b[2], b[0]));
           N.set(b, i * 3);
-          P.set([tip[0] + b[0] * 0.058 * lobes, tip[1] + b[1] * 0.035 * lobes, tip[2] + b[2] * 0.058 * lobes], i * 3);
+          P.set([tip[0] + b[0] * 0.045 * lobes, tip[1] + b[1] * 0.025 * lobes, tip[2] + b[2] * 0.045 * lobes], i * 3);
         }
         pts.add(P, N, STIGMA_COLOR, STAMEN_M);
       } else {
@@ -800,9 +778,9 @@ class Lilies {
         const bar = [];
         for (let i = 0; i < 14; i++) {
           const a = lin(i, 14, -1, 1);
-          bar.push(sub(add(tip, mul(tangent, 0.100 * a)), mul(up, 0.030 * a * a)));
+          bar.push(add(add(tip, mul(up, 0.05 * a)), mul(tangent, 0.006 * a)));
         }
-        const b = tube(bar, [0.016, 0.036, 0.040, 0.036, 0.016], spacing * 0.7);
+        const b = tube(bar, [0.010, 0.020, 0.022, 0.020, 0.010], spacing * 0.7);
         pts.add(b.pos, b.nrm, ANTHER_COLOR, STAMEN_M, spreadOrder(b.R, b.C));
       }
     }
@@ -1042,21 +1020,17 @@ class Scene {
     const coarse = 0.80 * cellW / this.focal * CAMERA_DISTANCE;
     const spacing = coarse / CLOSEUP_ZOOM;
 
-    const [lilyDirs, roseDirs] = arrange();
+    // Güller yok: halkalardaki ve aradaki boşluklardaki her yere beyaz lale
+    const [ringDirs, gapDirs] = arrange();
+    const tulipDirs = ringDirs.concat(gapDirs);
     const rng = makeRng(SEED + 1);
     const pts = new Points();
     buildPaper(pts, spacing * PAPER_GRAIN);
     buildRibbon(pts, coarse / 1.5);
-    buildLeaves(pts, rng, spacing, roseDirs, lilyDirs);
-    const kept = roseVisibility(spacing * 1.1);
-    for (const axis of roseDirs) {
-      const cream = rng.random() < ROSE_CREAM_RATIO;
-      const [light, dark] = cream ? [ROSE_CREAM, ROSE_CREAM_DARK] : [ROSE_PINK, ROSE_PINK_DARK];
-      buildRose(pts, axis, light, dark, rng.uniform(0, TAU), spacing * 1.1, lilyDirs, kept);
-    }
+    buildLeaves(pts, rng, spacing, tulipDirs, tulipDirs);
     const fixed = pts.build();
     this.pos = fixed.pos; this.nrm = fixed.nrm;
-    this.lilies = new Lilies(lilyDirs, spacing);
+    this.lilies = new Lilies(tulipDirs, spacing);
     this.butterfly = BUTTERFLY ? new Butterfly(coarse / 2.0) : null;
 
     this.fixed = fixed.n;
@@ -1078,7 +1052,7 @@ class Scene {
 
     this.detail = 1.0;
     const hl = CLOSEUP_LILY;
-    this.hero = add(this.lilies.origins[hl], mul(this.lilies.frames[hl][1], 0.45));
+    this.hero = add(this.lilies.origins[hl], mul(this.lilies.frames[hl][1], 0.40));
 
     // kare tamponları
     const T = this.total;
